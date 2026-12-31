@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطبخي — كتاب الوصفات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1>مطبخي</h1>
+        <p class="subtitle">اضغط على أي أكلة لعرض المقادير وطريقة العمل</p>
+      </div>
+      <button id="openAddBtn" class="btn btn-primary" type="button">+ إضافة وصفة</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <input id="searchInput" type="search" placeholder="ابحث باسم الأكلة أو مكون..." />
+      <div id="categories" class="categories"></div>
+    </section>
+
+    <section id="recipesGrid" class="recipes-grid"></section>
+  </main>
+
+  <!-- نافذة عرض تفاصيل الوصفة -->
+  <dialog id="recipeModal" class="modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span id="modalCategory" class="badge"></span>
+          <h2 id="modalTitle"></h2>
+        </div>
+        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="إغلاق">✕</button>
+      </div>
+
+      <p id="modalMeta" class="meta"></p>
+
+      <div class="modal-body">
+        <div>
+          <h3>المقادير</h3>
+          <ul id="modalIngredients" class="checklist"></ul>
+        </div>
+        <div>
+          <h3>طريقة العمل</h3>
+          <ol id="modalSteps" class="steps"></ol>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="deleteRecipeBtn" class="btn btn-danger" type="button">حذف الوصفة</button>
+        <button id="printRecipeBtn" class="btn btn-secondary" type="button">طباعة</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- نافذة إضافة وصفة جديدة -->
+  <dialog id="addModal" class="modal">
+    <form id="addRecipeForm" class="modal-card" method="dialog">
+      <div class="modal-header">
+        <h2>إضافة وصفة جديدة</h2>
+        <button id="closeAddBtn" class="icon-btn" type="button" aria-label="إغلاق">✕</button>
+      </div>
+
+      <label>
+        اسم الأكلة
+        <input name="title" required placeholder="مثال: كبسة دجاج" />
+      </label>
+
+      <div class="two-cols">
+        <label>
+          التصنيف
+          <select name="category">
+            <option value="أطباق رئيسية">أطباق رئيسية</option>
+            <option value="مقبلات">مقبلات</option>
+            <option value="حلويات">حلويات</option>
+            <option value="مشروبات">مشروبات</option>
+          </select>
+        </label>
+        <label>
+          وقت التحضير
+          <input name="time" required placeholder="مثال: 45 دقيقة" />
+        </label>
+      </div>
+
+      <label>
+        المقادير (كل مكون في سطر)
+        <textarea name="ingredients" rows="4" required placeholder="2 صدر دجاج&#10;كوبان أرز&#10;ملعقة ملح"></textarea>
+      </label>
+
+      <label>
+        طريقة العمل (كل خطوة في سطر)
+        <textarea name="steps" rows="4" required placeholder="سلق الدجاج مع البهارات&#10;إضافة الأرز وتركه حتى ينضج"></textarea>
+      </label>
+
+      <div class="modal-footer">
+        <button class="btn btn-primary" type="submit">حفظ الوصفة</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
